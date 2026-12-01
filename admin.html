@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin - Katalog UMKM Pertanian</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #1e293b; }
+        .container { max-width: 960px; margin: auto; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; }
+        button { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-primary { background: #1e3a8a; color: #fff; }
+        .btn-secondary { background: #475569; color: #fff; }
+        .btn-del { background: #dc2626; color: #fff; padding: 6px 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th { background: #1e3a8a; color: #fff; text-align: left; padding: 10px; }
+        td { padding: 10px; border-bottom: 1px solid #e2e8f0; }
+        .badge { background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .pagination { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <h2>Dashboard Admin — UMKM Pertanian</h2>
+        <div>
+            <a href="user.html" style="text-decoration:none; background:#15803d; color:#fff; padding:8px 14px; border-radius:6px; margin-right:8px;">Halaman User</a>
+            <button id="btn-logout" class="btn-del">Logout</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>1. Input Transaksi Multi-Tabel (Kategori + Produk)</h3>
+        <form id="transaction-form">
+            <div class="form-row">
+                <input type="text" id="category_name" placeholder="Nama Kategori (misal: Sayuran)" required>
+                <input type="text" id="product_name" placeholder="Nama Produk (misal: Bayam Hijau)" required>
+                <input type="number" id="price" placeholder="Harga (Rp)" required>
+            </div>
+            <button type="submit" class="btn-primary">Simpan Transaksi (POST)</button>
+            <p id="feedback-msg" style="margin-top:10px; font-weight:bold;"></p>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>2. Daftar Katalog Produk (Pagination & Filtering Server-Side)</h3>
+        <div class="form-row">
+            <input type="text" id="search-input" placeholder="Cari nama produk (ilike)...">
+            <button id="btn-search" class="btn-primary">Cari (GET)</button>
+            <button id="btn-reset" class="btn-secondary">Reset</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori (Relasi 1:N)</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="product-tbody">
+                <tr><td colspan="5">Memuat data dari server Flask...</td></tr>
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <span id="pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+            <button id="btn-prev" class="btn-secondary">« Sebelumnya</button>
+            <button id="btn-next" class="btn-secondary">Berikutnya »</button>
+        </div>
+    </div>
+</div>
+<script type="module" src="./assets/js/admin.js"></script>
+</body>
+</html>
